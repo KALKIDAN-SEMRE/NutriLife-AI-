@@ -23,36 +23,45 @@ export default function Landing() {
 
   return (
     <div className="animate-fade-in">
-      <section className="border-b border-line bg-surface">
-        <div className="page-container">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <FadeIn className="py-4 lg:py-12">
-              <span className="inline-flex items-center gap-2 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
-                <BarChart3 size={14} />
-                {t.landing.heroBadge}
-              </span>
-              <h1 className="mt-5 text-display-lg text-foreground">{t.landing.heroTitle}</h1>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
-                {t.landing.heroSubtitle}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink to="/signup" size="lg">
-                  {t.landing.getStarted} <ArrowRight size={18} />
-                </ButtonLink>
-                <ButtonLink to="/login" variant="secondary" size="lg">
-                  {t.nav.login}
-                </ButtonLink>
-              </div>
-            </FadeIn>
-            <FadeIn delay={120} className="relative overflow-hidden rounded-3xl shadow-elevated lg:my-8">
-              <img
-                src="/images/hero-beyaynet.png"
-                alt={t.landing.heroImageAlt}
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/20 to-transparent" />
-            </FadeIn>
-          </div>
+      <section className="relative overflow-hidden border-b border-line">
+        <div
+          className="absolute inset-0 bg-cover bg-no-repeat bg-[center_45%] lg:bg-[70%_center]"
+          style={{ backgroundImage: "url(/images/hero-beyaynet.jpg)" }}
+          aria-hidden
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to right, #1a3c22 0%, #1a3c22 34%, rgba(26, 60, 34, 0.88) 48%, rgba(26, 60, 34, 0.45) 62%, transparent 76%)",
+          }}
+          aria-hidden
+        />
+
+        <div className="page-container relative z-10">
+          <FadeIn className="max-w-xl py-16 sm:py-20 lg:py-24">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/15">
+              <BarChart3 size={14} />
+              {t.landing.heroBadge}
+            </span>
+            <h1 className="mt-5 text-display-lg text-white">{t.landing.heroTitle}</h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/80">
+              {t.landing.heroSubtitle}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink to="/signup" size="lg">
+                {t.landing.getStarted} <ArrowRight size={18} />
+              </ButtonLink>
+              <ButtonLink
+                to="/login"
+                variant="secondary"
+                size="lg"
+                className="border-white/35 bg-transparent text-white hover:border-white/50 hover:bg-white/10"
+              >
+                {t.nav.login}
+              </ButtonLink>
+            </div>
+          </FadeIn>
         </div>
       </section>
 
